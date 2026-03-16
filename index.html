@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeastFlow - Order Delicious Food Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- This line is crucial. It links our data file. -->
+    <script src="mock-data.js" defer></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .cart-sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center center/cover;
+        }
+        .category-card:hover .category-image {
+            transform: scale(1.05);
+        }
+        .restaurant-card:hover .restaurant-image {
+            transform: scale(1.05);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="app-container" class="relative min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="container mx-auto px-4 md:px-8 py-3 flex justify-between items-center">
+                <h1 class="text-3xl font-extrabold text-orange-600 cursor-pointer" id="appName">FeastFlow</h1>
+                <div id="cart-icon-container" class="relative cursor-pointer p-2">
+                    <i data-lucide="shopping-cart" class="w-7 h-7 text-gray-700"></i>
+                    <span id="cart-item-count" class="absolute top-0 right-0 bg-orange-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 md:px-8">
+            <!-- Restaurant List View -->
+            <div id="restaurant-list-view">
+                <!-- Hero Section -->
+                <section class="hero-section text-white h-80 flex flex-col justify-center items-center text-center my-8 rounded-2xl shadow-lg">
+                    <h2 class="text-4xl md:text-5xl font-extrabold">Pune's Premier Food Delivery</h2>
+                    <p class="mt-4 text-lg md:text-xl text-gray-200">Find your next favorite meal.</p>
+                    <div class="mt-8 w-full max-w-xl px-4">
+                        <div class="relative">
+                            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            <input type="text" id="search-bar" placeholder="Search for restaurants or cuisines..." class="w-full pl-12 pr-4 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-md">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section class="my-12">
+                     <h3 class="text-3xl font-bold mb-6">Inspiration for your first order</h3>
+                     <div id="category-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                         <!-- Category cards will be dynamically inserted here -->
+                     </div>
+                </section>
+
+                <!-- Restaurants Section -->
+                <section class="my-12">
+                    <h3 class="text-3xl font-bold mb-6">Restaurants Delivering to Pune</h3>
+                    <div id="restaurant-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Restaurant cards will be dynamically inserted here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Restaurant Detail View (Initially Hidden) -->
+            <div id="restaurant-detail-view" class="hidden my-8">
+                 <button id="back-to-restaurants" class="mb-6 inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                    <i data-lucide="arrow-left" class="mr-2 h-4 w-4"></i>
+                    All Restaurants
+                </button>
+                <div id="restaurant-details-content">
+                    <!-- Restaurant-specific details and menu will be inserted here -->
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white mt-16 py-8">
+            <div class="container mx-auto px-4 md:px-8 text-center">
+                <p class="font-bold text-lg">FeastFlow</p>
+                <p class="text-gray-400 mt-2">&copy; 2025 All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Cart Sidebar -->
+        <div id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full">
+            <div class="flex flex-col h-full">
+                <div class="p-5 flex justify-between items-center border-b">
+                    <h3 class="text-2xl font-bold">Your Order</h3>
+                    <button id="close-cart-btn" class="p-1 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-6 h-6"></i></button>
+                </div>
+                <div id="cart-items" class="flex-grow p-5 overflow-y-auto">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+                <div class="p-5 border-t bg-white">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Total</span>
+                        <span id="cart-total" class="text-2xl font-bold">₹0.00</span>
+                    </div>
+                    <button id="place-order-btn" class="w-full bg-orange-600 text-white font-bold py-4 rounded-lg hover:bg-orange-700 transition duration-300 disabled:bg-gray-400 text-lg">
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-60 z-40 hidden"></div>
+    </div>
+
+    <div id="notification" class="fixed bottom-5 right-5 bg-green-600 text-white py-3 px-6 rounded-lg shadow-lg opacity-0 transform translate-y-2 transition-all duration-300 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5"></i> Item added to cart!
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
